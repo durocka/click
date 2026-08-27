@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CLICK HERE</title>
+
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* CLICK HERE */
+
+        #click {
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            animation: clickGlow 1s infinite alternate;
+        }
+
+        @keyframes clickGlow {
+            from {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+
+            to {
+                transform: scale(1.15);
+                opacity: 1;
+            }
+        }
+
+        /* CONTENUTO */
+
+        #content {
+            display: none;
+            text-align: center;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* FRASE */
+
+        #message {
+            font-size: 35px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            max-width: 90vw;
+
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% {
+                opacity: 1;
+            }
+
+            51%, 100% {
+                opacity: 0;
+            }
+        }
+
+        /* FOTO */
+
+        #image {
+            width: 400px;
+            max-width: 80vw;
+            border-radius: 15px;
+
+            opacity: 0;
+
+            animation: fadeIn 4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.85);
+                filter: blur(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+                filter: blur(0);
+            }
+        }
+
+        /* PETALI */
+
+        #petals {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .petal {
+            position: absolute;
+            top: -50px;
+            font-size: 25px;
+
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* DECORAZIONI TRASH */
+
+        .sparkles {
+            position: fixed;
+            top: 20px;
+            left: 0;
+            width: 100%;
+
+            text-align: center;
+
+            font-size: 30px;
+
+            animation: sparkle 0.8s infinite alternate;
+
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        @keyframes sparkle {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.2);
+            }
+        }
+
+        .trash {
+            position: fixed;
+            font-size: 35px;
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .top-left {
+            top: 20px;
+            left: 20px;
+        }
+
+        .top-right {
+            top: 20px;
+            right: 20px;
+        }
+
+        .bottom-left {
+            bottom: 20px;
+            left: 20px;
+        }
+
+        .bottom-right {
+            bottom: 20px;
+            right: 20px;
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- DECORAZIONI -->
+
+    <div class="sparkles">
+      
+    </div>
+
+    <div class="trash top-left">
+        💋🌹
+    </div>
+
+    <div class="trash top-right">
+        💖✨
+    </div>
+
+    <div class="trash bottom-left">
+        🌸💅
+    </div>
+
+    <div class="trash bottom-right">
+        💕🌹✨
+    </div>
+
+
+    <!-- PETALI -->
+
+    <div id="petals"></div>
+
+
+    <!-- CLICK -->
+
+    <div id="click" onclick="showMessage()">
+        CLICK HERE
+    </div>
+
+
+    <!-- CONTENUTO -->
+
+    <div id="content">
+
+        <div id="message">
+            then why the fuck do you text me white boy, hitler wouldn't!!!!
+        </div>
+
+        <!-- CAMBIA QUI IL NOME DELLA FOTO -->
+
+        <img
+            id="image"
+            src="https://i.pinimg.com/736x/31/71/ff/3171ff6bbc7cf3dcfbd070434c97abf8.jpg"
+            alt="Image"
+        >
+
+    </div>
+
+
+    <script>
+
+        /* MOSTRA IL CONTENUTO */
+
+        function showMessage() {
+
+            document.getElementById("click").style.display = "none";
+
+            document.getElementById("content").style.display = "block";
+        }
+
+
+        /* PETALI */
+
+        const petals = [
+            "🌹",
+            "🌸",
+            "🌺",
+            "💐",
+            "❤️",
+            "💕",
+            "✨"
+        ];
+
+
+        function createPetal() {
+
+            const petal = document.createElement("div");
+
+            petal.className = "petal";
+
+            petal.innerHTML =
+                petals[Math.floor(Math.random() * petals.length)];
+
+
+            petal.style.left =
+                Math.random() * 100 + "vw";
+
+
+            petal.style.animationDuration =
+                (3 + Math.random() * 5) + "s";
+
+
+            petal.style.fontSize =
+                (15 + Math.random() * 25) + "px";
+
+
+            document
+                .getElementById("petals")
+                .appendChild(petal);
+
+
+            setTimeout(() => {
+
+                petal.remove();
+
+            }, 8000);
+        }
+
+
+        /* GENERA PETALI CONTINUAMENTE */
+
+        setInterval(createPetal, 250);
+
+    </script>
+
+</body>
+</html>
+
+
+
+
+ 
+
